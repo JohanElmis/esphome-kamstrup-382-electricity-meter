@@ -14,7 +14,7 @@
 substitutions:
   # --- Serial (IEC 61107) read cadence ---
   serial_read_interval: 5min
-  serial_response_timeout: 2s
+  serial_response_timeout: 2s # max silence, not total time (frame takes ~7 s)
 
   # --- MQTT "publish on change" delta thresholds ---
   delta_power: "0.1" # kW  - peak power / instantaneous power

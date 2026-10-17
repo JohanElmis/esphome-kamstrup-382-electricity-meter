@@ -26,7 +26,7 @@ jobs:
   # Fast YAML/schema/external-component check for every node.
   validate:
     runs-on: ubuntu-latest
-    container: ghcr.io/esphome/esphome:2026.6.4
+    container: ghcr.io/esphome/esphome:2026.9.1
     strategy:
       fail-fast: false
       matrix:
@@ -44,7 +44,7 @@ jobs:
   compile:
     needs: validate
     runs-on: ubuntu-latest
-    container: ghcr.io/esphome/esphome:2026.6.4
+    container: ghcr.io/esphome/esphome:2026.9.1
     strategy:
       fail-fast: false
       matrix:

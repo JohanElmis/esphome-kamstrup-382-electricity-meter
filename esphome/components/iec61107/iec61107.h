@@ -13,7 +13,8 @@ namespace iec61107 {
 // Kamstrup 382 IEC 61107 mode A readout.
 //
 // On each poll the component sends the readout request "/?!\r\n", buffers the
-// response until [ETX] + BCC has been received (or a timeout elapses),
+// response until [ETX] + BCC has been received (or the meter is silent for
+// the response timeout; a frame takes seconds at 300 baud),
 // validates the block check character, and publishes the OBIS fields.
 class IEC61107Component : public PollingComponent, public uart::UARTDevice {
  public:
@@ -45,7 +46,7 @@ class IEC61107Component : public PollingComponent, public uart::UARTDevice {
 
   State state_{State::IDLE};
   std::string buffer_;
-  uint32_t request_time_{0};
+  uint32_t last_rx_time_{0};
   uint32_t timeout_ms_{2000};
 
   text_sensor::TextSensor *type_number_sensor_{nullptr};

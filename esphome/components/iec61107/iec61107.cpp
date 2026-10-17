@@ -40,7 +40,7 @@ void IEC61107Component::send_request_() {
   this->write_str("/?!\r\n");
   this->flush();
 
-  this->request_time_ = millis();
+  this->last_rx_time_ = millis();
   this->state_ = State::WAITING;
   ESP_LOGD(TAG, "Sent readout request '/?!'");
 }
@@ -54,6 +54,7 @@ void IEC61107Component::loop() {
     if (!this->read_byte(&c))
       break;
     this->buffer_.push_back(static_cast<char>(c));
+    this->last_rx_time_ = millis();
 
     if (this->buffer_.size() > MAX_FRAME) {
       ESP_LOGW(TAG, "Response exceeded %d bytes without [ETX], discarding", (int) MAX_FRAME);
@@ -70,8 +71,10 @@ void IEC61107Component::loop() {
     return;
   }
 
-  if (millis() - this->request_time_ > this->timeout_ms_) {
-    ESP_LOGW(TAG, "Timeout waiting for meter response (%d bytes received)", (int) this->buffer_.size());
+  // At 300 baud a full frame takes several seconds, so time out on silence,
+  // not on total time.
+  if (millis() - this->last_rx_time_ > this->timeout_ms_) {
+    ESP_LOGW(TAG, "Meter went silent (%d bytes received)", (int) this->buffer_.size());
     this->state_ = State::IDLE;
   }
 }

@@ -107,7 +107,7 @@ Point Prometheus at each node using `esphome/prometheus-scrape-config.yml`
 ## IEC 61107 component
 
 `components/iec61107/` is a standard ESPHome external component. On each poll it
-sends `/?!\r\n`, buffers until `[ETX]` + BCC (with a timeout), validates the BCC
+sends `/?!\r\n`, buffers until `[ETX]` + BCC (timing out after 2 s of silence; a frame takes ~7 s at 300 baud), validates the BCC
 (7-bit sum from after `[STX]` through `[ETX]` inclusive), parses the OBIS fields
 (handling the decimal-comma and the trailing `)!`), and publishes each as a
 sensor / text_sensor. The BCC and parser were verified against the sample frame

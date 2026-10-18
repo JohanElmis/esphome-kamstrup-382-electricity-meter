@@ -17,9 +17,10 @@ esphome/
   prometheus-scrape-config.yml   # example scrape_configs for all 5 nodes
   common/
     kamstrup-base.yaml           # reusable base: uart, iec61107, pulse_meter,
-                                 #   mqtt, api, web_server, prometheus
+                                 #   api, web_server, prometheus
     board-esp32dev.yaml          # ESP32 DevKit C V4  (board + pins)
     board-esp32c3.yaml           # ESP32-C3 Super Mini (board + pins)
+    mqtt.yaml                    # optional MQTT package (add to a node to enable)
   components/iec61107/           # hand-written IEC 61107 parser (external component)
 docs/
   schematic-notes.md             # 3.3V optocoupler wiring notes
@@ -37,7 +38,7 @@ Both are supported; pick per node.
 - **ESP32 DevKit C V4** (`board-esp32dev.yaml`) – most headroom, dedicated
   hardware UART for the meter, dual-core. Default for UC1/UC2.
 - **ESP32-C3 Super Mini** (`board-esp32c3.yaml`) – small/cheap/low-power, USB
-  Serial/JTAG keeps the UART0 pins free (meter UART is on GPIO5/6). Default for UC3/UC4/UC5.
+  Serial/JTAG keeps the UART0 pins free (meter UART is on GPIO5/6). Default for the Nibe node, UC4 and UC5.
 
 Serial (USB) logging is **disabled by default** (`logger: baud_rate: 0`) so it
 never competes for pins; logs remain available over the network and web UI.
@@ -81,6 +82,10 @@ Historical (IEC 61107 readout, default every 5 min):
 | Last month peak | 1.6*1   | kW   |
 
 ## MQTT topics
+
+MQTT is optional per node. Add `mqtt: !include common/mqtt.yaml` under `packages:`
+(UC1, UC2, UC4 and UC5 do; the Nibe node does not). It needs `mqtt_broker`,
+`mqtt_username` and `mqtt_password` in `secrets.yaml`.
 
 With `topic_prefix: kamstrup/<meter_id>`, ESPHome publishes state at:
 

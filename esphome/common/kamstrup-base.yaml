@@ -61,15 +61,6 @@ web_server:
 # Prometheus /metrics endpoint (scraped as its own target per meter).
 prometheus:
 
-# MQTT: publish on change (delta filters are set per sensor below).
-# Topics are auto-generated as: kamstrup/${meter_id}/<type>/<object_id>/state
-mqtt:
-  broker: !secret mqtt_broker
-  username: !secret mqtt_username
-  password: !secret mqtt_password
-  topic_prefix: kamstrup/${meter_id}
-  discovery: false # HA is fed via the native API above, not MQTT discovery
-
 # The hand-written IEC 61107 parser (request/response + BCC validation).
 external_components:
   - source:

@@ -30,7 +30,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: [uc1, uc2, uc3, uc4, uc5]
+        node: [uc1, uc2, uc-nibe, uc4, uc5]
     steps:
       - uses: actions/checkout@v4
       - name: Generate CI secrets
@@ -51,7 +51,7 @@ jobs:
         include:
           - node: uc1
             board: ESP32 DevKit C V4
-          - node: uc3
+          - node: uc-nibe
             board: ESP32-C3 Super Mini
     steps:
       - uses: actions/checkout@v4

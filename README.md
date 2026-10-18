@@ -37,7 +37,7 @@ Both are supported; pick per node.
 - **ESP32 DevKit C V4** (`board-esp32dev.yaml`) – most headroom, dedicated
   hardware UART for the meter, dual-core. Default for UC1/UC2.
 - **ESP32-C3 Super Mini** (`board-esp32c3.yaml`) – small/cheap/low-power, USB
-  Serial/JTAG frees the UART pins. Default for UC3/UC4/UC5.
+  Serial/JTAG keeps the UART0 pins free (meter UART is on GPIO5/6). Default for UC3/UC4/UC5.
 
 Serial (USB) logging is **disabled by default** (`logger: baud_rate: 0`) so it
 never competes for pins; logs remain available over the network and web UI.

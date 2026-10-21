@@ -71,6 +71,7 @@ Historical (IEC 61107 readout, default every 30 s):
 
 | Entity          | OBIS    | Unit |
 |-----------------|---------|------|
+| Meter readout OK | –      | on/off (off after 3 failed polls in a row) |
 | Type number     | header  | text |
 | Serial number   | 0.0     | text |
 | Energy register | 1.20    | kWh  |

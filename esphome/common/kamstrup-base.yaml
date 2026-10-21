@@ -95,6 +95,10 @@ iec61107:
   update_interval: ${serial_read_interval}
   response_timeout: ${serial_response_timeout}
 
+  # OFF after this many failed polls in a row (3 x 30 s = 90 s), ON after a good one.
+  failure_threshold: 3
+  readout_ok:
+    name: "Meter readout OK"
   type_number:
     name: "Type number"
   serial_number:

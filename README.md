@@ -23,7 +23,13 @@ esphome/
     mqtt.yaml                    # optional MQTT package (add to a node to enable)
   components/iec61107/           # hand-written IEC 61107 parser (external component)
 docs/
+  pcb-wiring.md                  # netlist + placement for the optocoupler board
   schematic-notes.md             # 3.3V optocoupler wiring notes
+  Kamstrup_isolated_IO.png       # schematic (ESP32-C3 / 3.3V version)
+  Kamstrup_Arduino_Isolated.drawio  # editable source of the schematic
+  *.png, *.webp                  # photos and pinout, see "Hardware" below
+  Kamstrup_Interface_IEC61107_comprotocol.pdf   # Kamstrup interface spec
+  Kamstrup 382 - Brochure - English.pdf         # Kamstrup meter brochure
 ```
 
 A node file is tiny — it sets `node_name` / `friendly_name` / `meter_id` and
@@ -42,6 +48,41 @@ Both are supported; pick per node.
 
 Serial (USB) logging is **disabled by default** (`logger: baud_rate: 0`) so it
 never competes for pins; logs remain available over the network and web UI.
+
+## Hardware
+
+Each node is an ESP32 plus a small isolated interface board on the meter's
+6-pin module connector. Details (netlist, placement, polarity, pulse wiring) are
+in [`docs/pcb-wiring.md`](docs/pcb-wiring.md) and
+[`docs/schematic-notes.md`](docs/schematic-notes.md).
+
+**Isolation schematic** (2x EL817, ESP32-C3 / 3.3V side; source in
+[`docs/Kamstrup_Arduino_Isolated.drawio`](docs/Kamstrup_Arduino_Isolated.drawio)).
+The ESP side runs from the board's **3V3** pin, never 5V. On the C3 Super Mini
+the meter UART is RX = GPIO5, TX = GPIO6.
+
+![Isolation schematic](docs/Kamstrup_isolated_IO.png)
+
+**Interface board on perfboard:** the original Arduino version, then the ESP
+version.
+
+![Original Arduino interface board](docs/Kamstrup_TTL_interface_arduino.png)
+![ESP version of the interface board](docs/Kamstrup_TTL_ESP_version.png)
+
+**Installed in the meter** (the board sits in the meter's module slot):
+
+![Interface board in the Kamstrup 382](docs/Kamstrup_Energymeter_full.png)
+
+**ESP and power in the enclosure** (ESP32-C3 Super Mini and a DC-DC step-down
+power module):
+
+![ESP32-C3 and power module in the enclosure](docs/ESP_and_power_in_box.png)
+
+**ESP32-C3 Super Mini pinout** (pinout image from
+[mischianti.org](https://mischianti.org), CC BY-NC-ND). Use the pads marked
+`5` and `6` for the meter UART, not the UART0 pins:
+
+![ESP32-C3 Super Mini pinout](docs/ESP32-C3-Super-Mini-pinout.webp)
 
 ## Setup
 

@@ -19,8 +19,8 @@ The existing 2×EL817 isolation circuit (`docs/Kamstrup_Arduino_Isolated.drawio`
 ## Meter side (unchanged, sized to the 3.6V / 3 mA spec)
 
 - Pin 1: GND (meter reference)
-- Pin 2 "Data out"  → LED of the RX optocoupler, 680Ω series (meter → ESP)
-- Pin 3 "Pulse out" → LED of the pulse optocoupler, 680Ω series (meter → ESP)
+- Pin 2 "Data out"  → LED of the RX optocoupler, 820Ω series (meter → ESP)
+- Pin 3 "Pulse out" → LED of the pulse optocoupler, 820Ω series (meter → ESP)
 - Pin 5 "Data in"   ← driven from the ESP-side optocoupler (ESP → meter)
 - Keep meter-side series/pull resistors as in the existing schematic.
 

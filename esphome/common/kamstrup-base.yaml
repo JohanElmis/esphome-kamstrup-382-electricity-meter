@@ -13,7 +13,7 @@
 
 substitutions:
   # --- Serial (IEC 61107) read cadence ---
-  serial_read_interval: 5min
+  serial_read_interval: 30s
   serial_response_timeout: 2s # max silence, not total time (frame takes ~7 s)
 
   # --- MQTT "publish on change" delta thresholds ---
@@ -67,6 +67,12 @@ external_components:
       type: local
       path: components
     components: [iec61107]
+
+# Node connectivity: Home Assistant (API), MQTT (last will) and the web UI show
+# when the node comes online or drops off, without waiting for a meter poll.
+binary_sensor:
+  - platform: status
+    name: "Online"
 
 # -----------------------------------------------------------------------------
 # UART to the meter: 300 baud, 7 data bits, even parity, 1 stop bit.

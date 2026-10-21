@@ -67,7 +67,7 @@ Instantaneous (pulse output, 1000 imp/kWh):
 | Instantaneous power  | kW   | `pulse_meter` (time between pulses) |
 | Energy (pulse)       | kWh  | `pulse_meter` total             |
 
-Historical (IEC 61107 readout, default every 5 min):
+Historical (IEC 61107 readout, default every 30 s):
 
 | Entity          | OBIS    | Unit |
 |-----------------|---------|------|

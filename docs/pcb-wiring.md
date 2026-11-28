@@ -18,7 +18,7 @@ The part count matches the schematic. The copper tracks are not readable from th
 photo, so **check the real wiring with a multimeter (continuity)** against the
 netlist below before trusting it.
 
-The schematic has **no pulse channel**, only serial. See "Pulse" below.
+The pulse input (S0, not optocoupled) is drawn on the right of the schematic. See "Pulse" below.
 
 ## Signal polarity
 
@@ -111,13 +111,13 @@ On the C3 the boot ROM prints on GPIO21 at power-up. That would go into the
 meter's Data in, so the meter UART uses GPIO5/GPIO6 instead. Avoid the strapping
 pins 2, 8 and 9.
 
-## Pulse (not in the schematic)
+## Pulse (S0 input, right side of the schematic)
 
 The meter has an S0 output (label: `S0 = 1000 imp/kWh`, terminals 20/21, the blue
 block in the photo; unconfirmed that this is what the old setup used). S0 is an
 isolated, passive transistor output, so it needs **no extra optocoupler**:
 
-- S0 `+` (collector) -> pulse GPIO (GPIO4, internal pull-up)
+- S0 `+` (collector) -> pulse GPIO (GPIO4) and a 1 kΩ pull-up to 3.3 V (see below)
 - S0 `-` (emitter) -> ESP GND
 
 Check the `+`/`-` marking and test with a multimeter. The alternative is a third
@@ -129,10 +129,11 @@ S0 output data (from the meter):
 - Max 27 V DC and 27 mA, specified at a 1 kΩ load.
 
 Noise on a long pulse cable (it crosses mains cables) read as huge power
-spikes with the internal pull-up (about 45 kΩ, very weak). Wire it stiffer:
+spikes when the input used the internal pull-up (about 45 kΩ, very weak). Do not
+rely on it. Wire the input stiffer:
 
 - External **1 kΩ** pull-up from the pulse GPIO to 3.3 V (about 3.3 mA, well inside the output's range).
-- **10-47 nF** from the pulse GPIO to GND, close to the ESP. With 1 kΩ this is a
+- **10-47 nF** (optional) from the pulse GPIO to GND, close to the ESP. With 1 kΩ this is a
   filter far below the 30 ms pulse (about 10-50 µs).
 - Twisted pair, shield grounded at the ESP end only, crossing mains at 90 degrees.
 

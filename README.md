@@ -56,12 +56,12 @@ Each node is an ESP32 plus a small isolated interface board on the meter's
 in [`docs/pcb-wiring.md`](docs/pcb-wiring.md) and
 [`docs/schematic-notes.md`](docs/schematic-notes.md).
 
-**Isolation schematic** (2x EL817, ESP32-C3 / 3.3V side; source in
+**Schematic** (left: serial isolation with 2x EL817, ESP32-C3 / 3.3V side; right: the S0 pulse input with a 1 kΩ pull-up and an optional capacitor; source in
 [`docs/Kamstrup_Arduino_Isolated.drawio`](docs/Kamstrup_Arduino_Isolated.drawio)).
 The ESP side runs from the board's **3V3** pin, never 5V. On the C3 Super Mini
 the meter UART is RX = GPIO5, TX = GPIO6.
 
-![Isolation schematic](docs/Kamstrup_isolated_IO.png)
+![Schematic: serial isolation and S0 pulse input](docs/Kamstrup_isolated_IO.png)
 
 **Interface board on perfboard:** the original Arduino version, then the ESP
 version.

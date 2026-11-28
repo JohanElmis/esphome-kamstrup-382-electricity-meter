@@ -45,7 +45,10 @@ The existing 2×EL817 isolation circuit (`docs/Kamstrup_Arduino_Isolated.drawio`
 Both serial channels are **non-inverting** (idle high on both sides), so the
 UART needs no inversion. See `pcb-wiring.md` for the netlist and layout.
 
-- **Pulse:** the schematic has no pulse channel. If the pulse comes from the S0
-  terminals, wire S0 `+` to the pulse GPIO and S0 `-` to ESP GND. If pulses don't
-  register, set `inverted: true` on the `pulse_pin` in `common/kamstrup-base.yaml`
-  (the line is present, commented).
+- **Pulse:** the pulse input is drawn on the right of the schematic. The S0 output
+  is a passive transistor, so it is not optocoupled: S0 `+` goes to the pulse GPIO
+  with a **1 kΩ pull-up to 3.3V**, S0 `-` to ESP GND. An optional **10-47 nF**
+  capacitor from the GPIO to GND, close to the ESP, filters short noise bursts.
+  The ESP internal pull-up (about 45 kΩ) is too weak on a long cable that crosses
+  mains. If pulses don't register, set `inverted: true` on the `pulse_pin` in
+  `common/kamstrup-base.yaml` (the line is present, commented).

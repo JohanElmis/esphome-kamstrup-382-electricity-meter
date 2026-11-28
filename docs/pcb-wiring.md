@@ -123,6 +123,23 @@ isolated, passive transistor output, so it needs **no extra optocoupler**:
 Check the `+`/`-` marking and test with a multimeter. The alternative is a third
 EL817 channel from module pin 3, wired like channel A.
 
+S0 output data (from the meter):
+
+- Pulse width 30 ms, 1000 pulses/kWh, in step with the LED.
+- Max 27 V DC and 27 mA, specified at a 1 kΩ load.
+
+Noise on a long pulse cable (it crosses mains cables) read as huge power
+spikes with the internal pull-up (about 45 kΩ, very weak). Wire it stiffer:
+
+- External **1 kΩ** pull-up from the pulse GPIO to 3.3 V (about 3.3 mA, well inside the output's range).
+- **10-47 nF** from the pulse GPIO to GND, close to the ESP. With 1 kΩ this is a
+  filter far below the 30 ms pulse (about 10-50 µs).
+- Twisted pair, shield grounded at the ESP end only, crossing mains at 90 degrees.
+
+Real pulses are at least 327 ms apart at 11 kW (16 A, 3 phases). The firmware
+drops pulses closer than `pulse_internal_filter` (200 ms) and readings above
+`max_power` (12 kW).
+
 ## Parts
 
 - 2x EL817 (DIP-4)

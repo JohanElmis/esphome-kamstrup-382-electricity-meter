@@ -143,6 +143,11 @@ kamstrup/UC1/text_sensor/serial-number/state
 name; it does not emit a bare `kamstrup/UC1/<field>`.) Publishing is throttled
 by per-sensor `delta` filters — defaults: power 0.1 kW, energy 1 kWh, hours 1 h.
 
+Instantaneous power comes from the pulse output, and noise pulses can read as huge
+power (a gap of 50 ms is 72 kW). Two guards in `common/kamstrup-base.yaml`:
+`pulse_internal_filter` (200 ms; the real minimum gap at 11 kW is 327 ms) and
+`max_power` (12 kW; readings above it are dropped).
+
 MQTT discovery is off because Home Assistant is fed via the native API; enable
 `mqtt: discovery: true` and drop the `api:` block if you'd rather HA use MQTT.
 

@@ -1,0 +1,10 @@
+# Meter node Groundfloor - House  -  ESP32-C3 Super Mini
+substitutions:
+  node_name: kamstrup-groundfloor
+  friendly_name: "Kamstrup Groundfloor EC"
+  meter_id: UC_groundfloor
+
+packages:
+  board: !include common/board-esp32c3.yaml
+  base: !include common/kamstrup-base.yaml
+#  mqtt: !include common/mqtt.yaml

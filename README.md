@@ -146,7 +146,10 @@ by per-sensor `delta` filters — defaults: power 0.1 kW, energy 1 kWh, hours 1 
 Instantaneous power comes from the pulse output, and noise pulses can read as huge
 power (a gap of 50 ms is 72 kW). Two guards in `common/kamstrup-base.yaml`:
 `pulse_internal_filter` (200 ms; the real minimum gap at 11 kW is 327 ms) and
-`max_power` (12 kW; readings above it are dropped).
+`max_power` (11.1 kW; readings above it are dropped), plus a median of three readings
+that removes a single noise pulse of any size. The diagnostic sensor "Noise pulses"
+counts readings above `max_power` before filtering, so a change in wiring can be
+measured: the count is the number of noise pulses seen.
 
 MQTT discovery is off because Home Assistant is fed via the native API; enable
 `mqtt: discovery: true` and drop the `api:` block if you'd rather HA use MQTT.

@@ -26,7 +26,7 @@ substitutions:
   # is one pulse per 327 ms, so 200 ms leaves margin. 50 ms let noise pulses through
   # (a gap of 50 ms reads as 72 kW).
   pulse_internal_filter: 200ms
-  max_power: "12" # kW - readings above this are noise and are dropped
+  max_power: "11.1" # kW - 16 A x 3 phases x 230 V is 11.04 kW; readings above are noise
 
 esphome:
   name: ${node_name}
@@ -137,7 +137,20 @@ iec61107:
 # 1 pulse = 1/1000 kWh = 0.001 kWh.
 #   power (kW) = pulses/min * 0.001 kWh * 60 min/h = pulses/min * 0.06
 # -----------------------------------------------------------------------------
+globals:
+  - id: noise_pulses
+    type: int
+    initial_value: "0"
+
 sensor:
+  - platform: template
+    name: "Noise pulses"
+    entity_category: diagnostic
+    state_class: total_increasing
+    accuracy_decimals: 0
+    update_interval: 60s
+    lambda: return id(noise_pulses);
+
   - platform: pulse_meter
     id: instantaneous_power
     name: "Instantaneous power"
@@ -155,6 +168,15 @@ sensor:
     timeout: 5min # report 0 kW if no pulse for 5 min (low load)
     filters:
       - multiply: 0.06
+      # Count readings that are impossibly high (noise pulses), for the diagnostic sensor.
+      - lambda: |-
+          if (x > ${max_power}) id(noise_pulses) += 1;
+          return x;
+      # A noise pulse gives one isolated reading, so the median of three removes it.
+      - median:
+          window_size: 3
+          send_every: 1
+          send_first_at: 1
       - lambda: |-
           if (x > ${max_power}) return {};
           return x;

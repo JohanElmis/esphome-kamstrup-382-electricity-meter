@@ -144,12 +144,12 @@ name; it does not emit a bare `kamstrup/UC1/<field>`.) Publishing is throttled
 by per-sensor `delta` filters — defaults: power 0.1 kW, energy 1 kWh, hours 1 h.
 
 Instantaneous power comes from the pulse output, and noise pulses can read as huge
-power (a gap of 50 ms is 72 kW). Two guards in `common/kamstrup-base.yaml`:
-`pulse_internal_filter` (200 ms; the real minimum gap at 11 kW is 327 ms) and
-`max_power` (11.1 kW; readings above it are dropped), plus a median of three readings
-that removes a single noise pulse of any size. The diagnostic sensor "Noise pulses"
-counts readings above `max_power` before filtering, so a change in wiring can be
-measured: the count is the number of noise pulses seen.
+power, and a noise pulse in the middle of a gap reads as two higher values. Guards in
+`common/kamstrup-base.yaml`: a pulse-width filter (`pulse_internal_filter`, 15 ms, mode
+PULSE, pin inverted: the S0 pulse is 30 ms low, so anything shorter is noise, wherever it
+falls), `max_power` (11.1 kW; readings above it are dropped), and a median of three
+readings that removes a single noise reading of any size. The diagnostic sensor "Noise
+pulses" counts readings above `max_power` before filtering.
 
 MQTT discovery is off because Home Assistant is fed via the native API; enable
 `mqtt: discovery: true` and drop the `api:` block if you'd rather HA use MQTT.

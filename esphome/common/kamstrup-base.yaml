@@ -142,7 +142,23 @@ globals:
     type: int
     initial_value: "0"
 
+text_sensor:
+  - platform: wifi_info
+    bssid:
+      name: "WiFi access point"
+      entity_category: diagnostic
+
 sensor:
+  # Link quality, to tell a weak signal or roaming from a reboot when HA shows gaps.
+  - platform: wifi_signal
+    name: "WiFi signal"
+    update_interval: 60s
+    entity_category: diagnostic
+  - platform: uptime
+    name: "Uptime"
+    update_interval: 60s
+    entity_category: diagnostic
+
   - platform: template
     name: "Noise pulses"
     entity_category: diagnostic

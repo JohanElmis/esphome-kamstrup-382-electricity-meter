@@ -123,6 +123,16 @@ Historical (IEC 61107 readout, default every 30 s):
 | Peak power      | 1.6     | kW   |
 | Last month peak | 1.6*1   | kW   |
 
+Diagnostics (every node):
+
+| Entity           | Unit | Meaning |
+|------------------|------|---------|
+| Online           | on/off | node connected to Home Assistant |
+| WiFi signal      | dBm  | signal strength (about -50 is strong, -70 is weak, -80 is poor) |
+| WiFi access point | text | BSSID of the access point; a change means the node roamed |
+| Uptime           | s    | time since the last boot; a reset means a reboot, not just a lost connection |
+| Noise pulses     | count | impossible power readings seen on the pulse input, before filtering |
+
 ## MQTT topics
 
 MQTT is optional per node. Add `mqtt: !include common/mqtt.yaml` under `packages:`

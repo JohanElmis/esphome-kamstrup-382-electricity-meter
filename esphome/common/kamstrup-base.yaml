@@ -22,10 +22,10 @@ substitutions:
   delta_hours: "1" # h   - hour counter
 
   # --- Pulse input (meter pin 3, 1000 imp/kWh) ---
-  # Debounce. Pulses closer than this are dropped. 1000 imp/kWh at 11 kW (16 A, 3 phases)
-  # is one pulse per 327 ms, so 200 ms leaves margin. 50 ms let noise pulses through
-  # (a gap of 50 ms reads as 72 kW).
-  pulse_internal_filter: 200ms
+  # The S0 pulse is 30 ms long (closes to GND; the 1k pull-up makes it a low pulse, so the
+  # pin is inverted). A pulse shorter than this is noise and is ignored wherever it falls
+  # between two real pulses, which a minimum gap cannot do.
+  pulse_internal_filter: 15ms
   max_power: "11.1" # kW - 16 A x 3 phases x 230 V is 11.04 kW; readings above are noise
 
 esphome:
@@ -159,12 +159,13 @@ sensor:
       mode:
         input: true
         pullup: true
-      # inverted: true   # enable if the optocoupler stage inverts the pulse
+      inverted: true # S0 closing pulls the pin low, so the pulse is active low
     unit_of_measurement: "kW"
     device_class: power
     state_class: measurement
     accuracy_decimals: 3
     internal_filter: ${pulse_internal_filter}
+    internal_filter_mode: PULSE # a pulse must last at least the filter time to count
     timeout: 5min # report 0 kW if no pulse for 5 min (low load)
     filters:
       - multiply: 0.06

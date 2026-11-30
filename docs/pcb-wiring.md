@@ -137,9 +137,10 @@ rely on it. Wire the input stiffer:
   filter far below the 30 ms pulse (about 10-50 µs).
 - Twisted pair, shield grounded at the ESP end only, crossing mains at 90 degrees.
 
-Real pulses are at least 327 ms apart at 11 kW (16 A, 3 phases). The firmware
-drops pulses closer than `pulse_internal_filter` (200 ms) and readings above
-`max_power` (12 kW).
+The S0 pulse is 30 ms long and, with the 1 kΩ pull-up, active low. The firmware has the pin
+inverted and ignores any pulse shorter than `pulse_internal_filter` (15 ms, mode PULSE). It
+also drops readings above `max_power` (11.1 kW: 16 A x 3 x 230 V) and takes the median of
+three readings.
 
 ## Parts
 

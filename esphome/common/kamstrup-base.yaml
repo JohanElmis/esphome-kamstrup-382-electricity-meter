@@ -50,6 +50,9 @@ ota:
 wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
+  # Radio always on. The default power save adds latency and dropped API connections on a
+  # weak link (the Nibe node is at -72 dBm, pings 94 ms avg, 154 ms max). Mains powered.
+  power_save_mode: none
   # Fallback hotspot if WiFi is unavailable, so the node is still reachable.
   ap:
     ssid: "${node_name} fallback"
